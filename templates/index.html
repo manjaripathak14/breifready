@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}BriefReady | Less Confusion, More Creation.{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">REQUIREMENTS, MADE READY</span>
+    <h1>Turn vague requests into <span class="gradient-text">clear project scope.</span></h1>
+    <p>BriefReady helps freelancers clarify client requirements, create approved project briefs and spot scope changes before they become surprises.</p>
+    <div class="hero-actions"><a class="btn primary" href="{{ url_for('register') }}">Create your free workspace →</a><a class="btn secondary" href="{{ url_for('login') }}">I already have an account</a></div>
+    <div class="trust-note">✓ No client account needed &nbsp; ✓ Clear scope &nbsp; ✓ Less rework</div>
+  </div>
+  <div class="hero-visual">
+    <div class="mock-window">
+      <div class="mock-top"><i></i><i></i><i></i><span>Project clarity</span></div>
+      <div class="mock-title">E-commerce website</div>
+      <div class="mock-row"><span class="dot green"></span><span>Product browsing</span><b>Confirmed</b></div>
+      <div class="mock-row"><span class="dot orange"></span><span>Payment gateway</span><b>Unclear</b></div>
+      <div class="mock-row"><span class="dot red"></span><span>Admin dashboard</span><b>Missing</b></div>
+      <div class="mock-progress"><span></span></div>
+      <div class="mock-caption">Your requirements, organized.</div>
+    </div>
+    <div class="floating-card">✦ &nbsp; Scope protected</div>
+  </div>
+</section>
+<section class="feature-grid">
+  <article class="feature-card"><div class="feature-icon purple">✦</div><h3>Clarify requirements</h3><p>Separate confirmed details from unclear and missing information.</p></article>
+  <article class="feature-card"><div class="feature-icon blue">▤</div><h3>Ask better questions</h3><p>Share a project-specific questionnaire with your client.</p></article>
+  <article class="feature-card"><div class="feature-icon green">✓</div><h3>Protect your scope</h3><p>Approve a brief and compare future requests against it.</p></article>
+</section>
+{% endblock %}

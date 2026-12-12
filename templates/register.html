@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Create account | BriefReady{% endblock %}
+{% block content %}
+<div class="auth-wrap"><form class="panel auth-card" method="post">
+  <span class="eyebrow">START WITH CLARITY</span><h1>Create your account</h1><p class="muted">Your client does not need an account to answer your form.</p>
+  <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+  <label>Email address<input type="email" name="email" required autocomplete="email"></label>
+  <label>Password<input type="password" name="password" required minlength="8" autocomplete="new-password"><small>At least 8 characters.</small></label>
+  <button class="btn primary full" type="submit">Create account</button>
+  <p class="form-foot">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</form></div>
+{% endblock %}

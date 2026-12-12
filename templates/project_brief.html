@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block title %}Project brief | BriefReady{% endblock %}
+{% block content %}
+<div class="page-heading"><div><a class="back-link" href="{{ url_for('dashboard') }}">← Dashboard</a><span class="eyebrow">STEP 06 · FINAL PROJECT BRIEF</span><h1>{{ project.name }}</h1><p class="muted">Review client answers and agree on the official scope.</p></div>
+{% if brief and brief.approved %}<span class="approved-badge">✓ Approved scope</span>{% else %}<span class="draft-badge">Draft · Not approved</span>{% endif %}</div>
+<div class="brief-layout">
+  <section class="panel brief-editor">
+    <div class="section-heading"><h2>Project brief</h2><span class="muted">Editable text</span></div>
+    <form method="post">
+      <textarea name="brief_text" rows="26" class="brief-textarea" required>{{ brief_text }}</textarea>
+      <div class="form-actions">
+        <button class="btn secondary" name="action" value="save" type="submit">Save draft</button>
+        <button class="btn primary" name="action" value="approve" type="submit" data-confirm="Approve this brief as the official project scope?">✓ Approve final brief</button>
+      </div>
+    </form>
+    {% if brief and brief.approved %}<a class="btn secondary full pdf-button" href="{{ url_for('brief_pdf', project_id=project.id) }}">↓ Download approved PDF</a>{% endif %}
+  </section>
+  <aside class="panel response-panel">
+    <h2>Client responses</h2>
+    {% if responses %}
+      {% for response in responses %}
+      <div class="response-item"><strong>{{ response.question }}</strong><p>{{ response.answer or 'Not answered' }}</p>{% if response.answer|lower in ['not sure','not sure yet',''] %}<span class="status-pill warning-pill">Unresolved</span>{% endif %}</div>
+      {% endfor %}
+    {% else %}<p class="muted">No client responses have been submitted yet.</p>{% endif %}
+    <hr><h3>Requirement summary</h3>
+    {% for status in ['Confirmed','Unclear','Missing'] %}
+      <p><span class="mini-status {{ status|lower }}">{{ status }}</span> {{ requirements|selectattr('status','equalto',status)|list|length }}</p>
+    {% endfor %}
+  </aside>
+</div>
+{% if brief and brief.approved %}
+<div class="panel next-step"><div><strong>Approved scope is protected.</strong><p class="muted">Use this approved brief to compare any new client requests.</p></div><a class="btn primary" href="{{ url_for('scope_check', project_id=project.id) }}">Check new request →</a></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% block title %}Scope check | BriefReady{% endblock %}
+{% block content %}
+<div class="page-heading"><div><a class="back-link" href="{{ url_for('project_brief', project_id=project.id) }}">← Project brief</a><span class="eyebrow">STEP 07 · SCOPE CREEP DETECTION</span><h1>Protect the agreed scope.</h1><p class="muted">{{ project.name }} · Compare a new request with the approved brief.</p></div></div>
+{% if not brief %}
+<div class="empty-state"><h2>Approve the project brief first</h2><p>Scope comparison uses the approved brief as its reference.</p><a class="btn primary" href="{{ url_for('project_brief', project_id=project.id) }}">Review project brief</a></div>
+{% else %}
+<div class="scope-layout">
+  <div class="panel"><h2>Approved scope</h2><div class="approved-excerpt">{{ brief.brief_text }}</div><span class="approved-badge">✓ Official approved scope</span></div>
+  <form class="panel form-panel" method="post">
+    <span class="eyebrow">NEW CLIENT REQUEST</span><h2>What else did the client ask for?</h2>
+    <textarea name="new_request" rows="6" minlength="5" required placeholder="Paste the new client message or requested feature...">{{ new_request }}</textarea>
+    <button class="btn primary full" type="submit" data-loading="Comparing scope...">✦ Compare with approved scope</button>
+  </form>
+</div>
+{% if result %}
+<div class="panel result-panel">
+  <span class="eyebrow">COMPARISON RESULT · {{ mode }}</span>
+  <div class="result-heading"><h2>{{ result.classification }}</h2><span class="classification-pill">{{ result.classification }}</span></div>
+  <div class="result-grid">
+    <div><small>New client request</small><p>{{ new_request }}</p></div>
+    <div><small>Matching approved requirement</small><p>{{ result.matching_requirement }}</p></div>
+    <div><small>Reason</small><p>{{ result.reason }}</p></div>
+    <div><small>Potential additional deliverables</small><ul>{% for item in result.potential_deliverables %}<li>{{ item }}</li>{% else %}<li>None identified</li>{% endfor %}</ul></div>
+    <div><small>Suggested clarification questions</small><ul>{% for item in result.clarification_questions %}<li>{{ item }}</li>{% endfor %}</ul></div>
+    <div><small>Possible timeline / cost impact</small><p>{{ result.impact }}</p></div>
+  </div>
+  <p class="notice">This comparison is advisory. The approved brief has not been changed. Decide separately whether to accept additional work.</p>
+</div>
+{% endif %}
+{% endif %}
+{% if history %}
+<div class="section-heading"><h2>Comparison history</h2><span class="muted">{{ history|length }} saved checks</span></div>
+<div class="history-list">
+{% for item in history %}
+<div class="history-item"><div><strong>{{ item.classification }}</strong><p>{{ item.new_request }}</p><small class="muted">{{ item.created_at }}</small></div><span class="classification-pill">{{ item.classification }}</span></div>
+{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

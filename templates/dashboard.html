@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% block title %}Dashboard | BriefReady{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">YOUR WORKSPACE</span><h1>Good work starts with clarity.</h1><p class="muted">Manage your client projects and keep every agreement organized.</p></div>
+  <a class="btn primary" href="{{ url_for('create_project') }}">＋ Create project</a>
+</div>
+<div class="stat-grid">
+  <div class="stat-card"><span>All projects</span><strong>{{ projects|length }}</strong><small>Matching your filters</small></div>
+  <div class="stat-card"><span>Workspace</span><strong>Ready</strong><small>Requirements in one place</small></div>
+  <div class="stat-card"><span>Scope control</span><strong>On</strong><small>Compare new client requests</small></div>
+</div>
+<form class="filter-bar" method="get">
+  <input name="q" value="{{ search }}" placeholder="Search projects by name or category">
+  <select name="status"><option value="">All statuses</option>{% for s in ['Analysis pending','Analysis complete','Client responses received','Brief draft','Brief approved'] %}<option value="{{ s }}" {% if selected_status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <button class="btn secondary" type="submit">Filter</button>
+</form>
+<div class="section-heading"><h2>Your projects</h2><span class="muted">{{ projects|length }} shown</span></div>
+{% if projects %}
+<div class="project-grid">
+{% for project in projects %}
+  <article class="project-card">
+    <div class="project-card-top"><span class="category-pill">{{ project.category }}</span><span class="status-pill">{{ project.status }}</span></div>
+    <h3>{{ project.name }}</h3><p class="muted clamp">{{ project.client_request }}</p>
+    <small class="muted">Created {{ project.created_at }}</small>
+    <div class="card-actions">
+      <a href="{{ url_for('analyze_project', project_id=project.id) }}">Analysis</a>
+      <a href="{{ url_for('questionnaire', project_id=project.id) }}">Form</a>
+      <a href="{{ url_for('project_brief', project_id=project.id) }}">Brief</a>
+      <a href="{{ url_for('scope_check', project_id=project.id) }}">Scope</a>
+    </div>
+  </article>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><div class="empty-icon">▤</div><h2>No projects found</h2><p>Create your first project or change the search filters.</p><a class="btn primary" href="{{ url_for('create_project') }}">Create your first project</a></div>
+{% endif %}
+{% endblock %}

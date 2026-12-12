@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Client questionnaire | BriefReady{% endblock %}
+{% block content %}
+<div class="client-wrap">
+  <div class="client-brand">BriefReady</div>
+  <div class="panel client-card">
+    <span class="eyebrow">PROJECT CLARIFICATION</span><h1>{{ project.name }}</h1><p class="muted">{{ form.introduction if form else 'Please answer the following questions.' }}</p>
+    <div class="client-project-meta">{{ project.category }}</div>
+    {% if questions %}
+    <form method="post" class="client-questions">
+      {% for question in questions %}
+      <label class="client-question"><span>{{ loop.index }}. {{ question.question_text }}</span>
+        <textarea name="answer_{{ question.id }}" rows="3" placeholder="Your answer..." >{{ response_map.get(question.id, '') }}</textarea>
+        <label class="not-sure"><input type="checkbox" class="not-sure-toggle" data-target="answer_{{ question.id }}"> Not sure yet</label>
+      </label>
+      {% endfor %}
+      <button class="btn primary full" type="submit">Submit answers →</button>
+    </form>
+    {% else %}
+    <div class="empty-state"><h2>Questionnaire is being prepared</h2><p>Please contact your freelancer for the updated link.</p></div>
+    {% endif %}
+    <p class="client-privacy">Your answers will be shared with the freelancer managing this project.</p>
+  </div>
+</div>
+{% endblock %}

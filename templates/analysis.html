@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}Requirement analysis | BriefReady{% endblock %}
+{% block content %}
+<div class="page-heading"><div><a class="back-link" href="{{ url_for('dashboard') }}">← Dashboard</a><span class="eyebrow">STEP 02 · REQUIREMENT ANALYSIS</span><h1>{{ project.name }}</h1><p class="muted">{{ project.category }} · Original client request is preserved below.</p></div><form method="post"><button class="btn primary" type="submit" data-loading="Analyzing...">✦ Run analysis</button></form></div>
+<div class="panel original-request"><strong>Original client request</strong><p>{{ project.client_request }}</p></div>
+{% if requirements %}
+<form method="post" action="{{ url_for('update_requirements', project_id=project.id) }}">
+<div class="section-heading"><h2>Requirement checklist</h2><span class="muted">Editable · Review before sharing</span></div>
+<div class="requirement-grid">
+{% for status in ['Confirmed','Unclear','Missing'] %}
+<div class="requirement-column {{ status|lower }}">
+  <div class="column-heading"><span class="status-dot"></span><h3>{{ status }}</h3><span class="count">{{ requirements|selectattr('status','equalto',status)|list|length }}</span></div>
+  {% for item in requirements if item.status==status %}
+  <div class="requirement-item">
+    <input name="text_{{ item.id }}" value="{{ item.requirement }}" required>
+    <select name="status_{{ item.id }}"><option {% if status=='Confirmed' %}selected{% endif %}>Confirmed</option><option {% if status=='Unclear' %}selected{% endif %}>Unclear</option><option {% if status=='Missing' %}selected{% endif %}>Missing</option></select>
+    {% if item.source_text %}<small>{{ item.source_text }}</small>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+</div>
+<div class="form-actions"><button class="btn secondary" type="submit">Save edits</button><a class="btn primary" href="{{ url_for('questionnaire', project_id=project.id) }}">Build client questionnaire →</a></div>
+</form>
+{% else %}
+<div class="empty-state"><div class="empty-icon">✦</div><h2>Ready to analyze?</h2><p>Run the analysis to identify what is confirmed, unclear and missing.</p><p class="muted">If no API key is configured, the result will be clearly labelled Demo Mode.</p></div>
+{% endif %}
+{% endblock %}

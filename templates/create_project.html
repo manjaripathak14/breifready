@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Create project | BriefReady{% endblock %}
+{% block content %}
+<div class="narrow">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+  <div class="page-heading compact"><div><span class="eyebrow">STEP 01 · PROJECT SETUP</span><h1>Create a project</h1><p class="muted">Start with the client's original words. We'll help organize the details.</p></div></div>
+  <form class="panel form-panel" method="post">
+    <label>Project name<input name="name" required maxlength="120" placeholder="e.g. E-commerce website for Bloom"></label>
+    <label>Project category<select name="category" required><option value="">Select a category</option>{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select></label>
+    <label>Original client request<textarea name="client_request" rows="7" minlength="10" required placeholder="Paste the client's message exactly as received..."></textarea><small>Keep the original wording so requirements can be traced back to what the client said.</small></label>
+    <div class="form-actions"><a class="btn secondary" href="{{ url_for('dashboard') }}">Cancel</a><button class="btn primary" type="submit">Create and analyze →</button></div>
+  </form>
+</div>
+{% endblock %}
